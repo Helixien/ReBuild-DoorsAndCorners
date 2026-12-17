@@ -72,7 +72,7 @@
 	<!-- ================ Wall Armor Health ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationSliderFloat">
 		<label>Wall armor health</label>
-		<tooltip>Adjust the base health of the wall armor. Please note that while this can be safely done for an active colony, already built wall armor will keep its old health until taking enough damage or being reconstructed. Default: 500</tooltip>
+		<tooltip>Adjust the base health of the wall armor. You can safely change this setting in an existing colony. Existing wall armor will retain its previous health until it takes enough damage or is rebuilt. Default: 500</tooltip>
 		<id>RB_WallArmorHealth</id>
 		<category>RB_Walls</category>
 		<order>10</order>

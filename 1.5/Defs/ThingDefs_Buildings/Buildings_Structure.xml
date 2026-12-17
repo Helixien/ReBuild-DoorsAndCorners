@@ -66,7 +66,7 @@
 	<ThingDef ParentName="RB_WallBase">
 		<defName>RB_RusticWall</defName>
 		<label>rustic wall</label>
-		<description>A simplistic, weak and impassable wall. Capable of holding up a roof.</description>
+		<description>A simple, weak, and impassable wall. Capable of holding up a roof.</description>
 		<graphicData>
 			<texPath>Things/Building/RB_Linked/RB_RusticWall</texPath>
 			<graphicClass>Graphic_Appearances</graphicClass>
@@ -769,7 +769,7 @@
 			<li>PlaceWorker_MultiCellDoor</li>
 		</placeWorkers>
 	</ThingDef>
-	<!-- ================================ Triple wide Ornate Door ====================== -->
+	<!-- ================================ Triple-Wide Ornate Door ====================== -->
 	<ThingDef ParentName="DoorBase">
 		<defName>RB_LargeOrnateDoor</defName>
 		<label>large ornate door</label>
@@ -953,9 +953,9 @@
 			<li Class="VanillaFurnitureExpanded.CompProperties_MountableOnWall"/>
 		</comps>
 		<placeWorkers>
+			<li>ReBuildDoorsAndCorners.PlaceWorker_Fireplace</li>
 			<li>VanillaFurnitureExpanded.PlaceWorker_OnWall</li>
 			<li>PlaceWorker_GlowRadius</li>
-			<li>ReBuildDoorsAndCorners.PlaceWorker_Fireplace</li>
 		</placeWorkers>
 	</ThingDef>
 	<!-- ================================ Fireplace - Normal ====================== -->
@@ -996,11 +996,11 @@
 			<li>PlaceWorker_Heater</li>
 		</placeWorkers>
 	</ThingDef>
-	<!-- ================================ Wall Armour ====================== -->
+	<!-- ================================ Wall Armor ====================== -->
 	<ThingDef ParentName="BuildingBase">
 		<defName>RB_OverwallArmor</defName>
 		<label>wall armor</label>
-		<description>Durable, reinforced armor that seamlessly integrates with existing walls. Provides enhanced protection against external threats while maintaining structural integrity. It will protect the wall under it from damage until destroyed. Must be constructed on an existing wall.</description>
+		<description>Durable, reinforced armor that seamlessly integrates with existing walls. Provides enhanced protection against external threats while maintaining structural integrity. The armor absorbs damage intended for the wall beneath it until the armor is destroyed. Must be constructed on an existing wall.</description>
 		<graphicData>
 			<texPath>Things/Building/RB_Linked/RB_OverwallArmor/RB_OverwallArmor_Atlas</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

@@ -6,20 +6,52 @@ using Verse;
 
 namespace ReBuildDoorsAndCorners
 {
+    internal static class WallFireplace
+    {
+        internal static AcceptanceReport BlockedReport => "RE.MustPlaceHeaterWithFreeSpaces".Translate();
+
+        internal static bool BlocksOpening(BuildableDef def)
+        {
+            return def is ThingDef building && building.category == ThingCategory.Building &&
+                   (building.passability == Traversability.Impassable || building.IsDoor);
+        }
+
+        internal static void GetFrontCells(IntVec3 center, Rot4 rot, out IntVec3 first, out IntVec3 second)
+        {
+            first = center + rot.FacingCell;
+            second = first + IntVec3.East.RotatedBy(rot);
+        }
+
+        internal static bool IsOpen(IntVec3 cell, Map map)
+        {
+            return cell.InBounds(map) && !cell.Impassable(map) && cell.GetDoor(map) == null;
+        }
+
+        internal static Room GetHeatedRoom(Map map, IntVec3 first, IntVec3 second)
+        {
+            if (!IsOpen(first, map) || !IsOpen(second, map))
+            {
+                return null;
+            }
+
+            // Both halves of the opening must face the same enclosed room.
+            Room room = first.GetRoom(map);
+            if (room == null || room.IsDoorway || room.UsesOutdoorTemperature || room != second.GetRoom(map))
+            {
+                return null;
+            }
+            return room;
+        }
+    }
+
     public class PlaceWorker_Fireplace : PlaceWorker
     {
         public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
         {
-            Map currentMap = Find.CurrentMap;
-            IntVec3 intVec2 = center + IntVec3.North.RotatedBy(rot);
-            IntVec3 intVec4 = center + IntVec3.North.RotatedBy(rot) + IntVec3.East.RotatedBy(rot);
-            GenDraw.DrawFieldEdges(new List<IntVec3> { intVec2, intVec4 }, GenTemperature.ColorSpotHot);
-            Room room = intVec2.GetRoom(currentMap);
-            if (room == null)
-            {
-                return;
-            }
-            if (!room.UsesOutdoorTemperature)
+            WallFireplace.GetFrontCells(center, rot, out var first, out var second);
+            GenDraw.DrawFieldEdges(new List<IntVec3> { first, second }, GenTemperature.ColorSpotHot);
+            Room room = WallFireplace.GetHeatedRoom(Find.CurrentMap, first, second);
+            if (room != null)
             {
                 GenDraw.DrawFieldEdges(room.Cells.ToList(), GenTemperature.ColorRoomHot);
             }
@@ -27,29 +59,28 @@ namespace ReBuildDoorsAndCorners
 
         public override AcceptanceReport AllowsPlacing(BuildableDef def, IntVec3 center, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
         {
-            IntVec3 intVec = center + IntVec3.North.RotatedBy(rot);
-            IntVec3 intVec4 = center + IntVec3.North.RotatedBy(rot) + IntVec3.East.RotatedBy(rot);
-            var result = CheckCells(map, intVec, intVec4);
-            return result;
+            WallFireplace.GetFrontCells(center, rot, out var first, out var second);
+            if (!CanFace(first, map, thingToIgnore) || !CanFace(second, map, thingToIgnore))
+            {
+                return WallFireplace.BlockedReport;
+            }
+            return true;
         }
 
-        private static AcceptanceReport CheckCells(Map map, IntVec3 c, IntVec3 c2)
+        private static bool CanFace(IntVec3 cell, Map map, Thing thingToIgnore)
         {
-            if (c.Impassable(map) || c2.Impassable(map))
+            if (!cell.InBounds(map))
             {
-                return "RE.MustPlaceHeaterWithFreeSpaces".Translate();
+                return false;
             }
-            Frame firstThing = c.GetFirstThing<Frame>(map);
-            Frame firstThing2 = c2.GetFirstThing<Frame>(map);
-            if ((firstThing != null && firstThing.def.entityDefToBuild != null && firstThing.def.entityDefToBuild.passability == Traversability.Impassable) || (firstThing2 != null && firstThing2.def.entityDefToBuild != null && firstThing2.def.entityDefToBuild.passability == Traversability.Impassable))
+
+            // Blueprints and frames reserve the space their finished building will need.
+            foreach (var thing in cell.GetThingList(map))
             {
-                return "RE.MustPlaceHeaterWithFreeSpaces".Translate();
-            }
-            Blueprint firstThing3 = c.GetFirstThing<Blueprint>(map);
-            Blueprint firstThing4 = c2.GetFirstThing<Blueprint>(map);
-            if ((firstThing3 != null && firstThing3.def.entityDefToBuild != null && firstThing3.def.entityDefToBuild.passability == Traversability.Impassable) || (firstThing4 != null && firstThing4.def.entityDefToBuild != null && firstThing4.def.entityDefToBuild.passability == Traversability.Impassable))
-            {
-                return "RE.MustPlaceHeaterWithFreeSpaces".Translate();
+                if (thing != thingToIgnore && WallFireplace.BlocksOpening(GenConstruct.BuiltDefOf(thing.def)))
+                {
+                    return false;
+                }
             }
             return true;
         }

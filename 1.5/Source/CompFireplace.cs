@@ -13,22 +13,33 @@ namespace ReBuildDoorsAndCorners
 
         protected CompRefuelable refuelableComp;
 
-        public bool ShouldPushHeatNow
+        public bool ShouldPushHeatNow => CanPushHeat(out _);
+
+        private bool CanPushHeat(out Room room)
         {
-            get
+            room = null;
+            if (!enabled || !parent.SpawnedOrAnyParentSpawned || (refuelableComp != null && !refuelableComp.HasFuel))
             {
-                if (!parent.SpawnedOrAnyParentSpawned || refuelableComp != null && !refuelableComp.HasFuel)
+                return false;
+            }
+
+            if (parent.def == RB_DefOf.RB_OverwallFireplace)
+            {
+                if (!parent.Spawned)
                 {
                     return false;
                 }
-                CompProperties_HeatPusher compProperties_HeatPusher = Props;
-                float ambientTemperature = parent.AmbientTemperature;
-                if (enabled && ambientTemperature < compProperties_HeatPusher.heatPushMaxTemperature)
+
+                WallFireplace.GetFrontCells(parent.Position, parent.Rotation, out var first, out var second);
+                room = WallFireplace.GetHeatedRoom(parent.Map, first, second);
+                if (room == null)
                 {
-                    return ambientTemperature > compProperties_HeatPusher.heatPushMinTemperature;
+                    return false;
                 }
-                return false;
             }
+
+            float temperature = room?.Temperature ?? parent.AmbientTemperature;
+            return temperature > Props.heatPushMinTemperature && temperature < Props.heatPushMaxTemperature;
         }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -40,19 +51,35 @@ namespace ReBuildDoorsAndCorners
         public override void CompTick()
         {
             base.CompTick();
-            if (parent.IsHashIntervalTick(60) && ShouldPushHeatNow)
+            if (parent.IsHashIntervalTick(HeatPushInterval))
             {
-                GenTemperature.PushHeat(parent.PositionHeld + IntVec3.North.RotatedBy(parent.Rotation), parent.MapHeld, Props.heatPerSecond);
+                PushHeat(Props.heatPerSecond);
             }
         }
 
         public override void CompTickRare()
         {
             base.CompTickRare();
-            if (ShouldPushHeatNow)
+            PushHeat(Props.heatPerSecond * (GenTicks.TickRareInterval / (float)HeatPushInterval));
+        }
+
+        private void PushHeat(float energy)
+        {
+            if (!CanPushHeat(out var room))
             {
-                GenTemperature.PushHeat(parent.PositionHeld + IntVec3.North.RotatedBy(parent.Rotation), parent.MapHeld, Props.heatPerSecond * 4.1666665f);
+                return;
             }
+
+            if (room != null)
+            {
+                // Heat only the room we measured, even when the wall borders another room.
+                float remaining = (Props.heatPushMaxTemperature - room.Temperature) * room.CellCount;
+                room.PushHeat(System.Math.Min(energy, remaining));
+                return;
+            }
+
+            // The freestanding fireplace retains its original cell-based heating.
+            GenTemperature.PushHeat(parent.PositionHeld + parent.Rotation.FacingCell, parent.MapHeld, energy);
         }
 
         public override void PostExposeData()

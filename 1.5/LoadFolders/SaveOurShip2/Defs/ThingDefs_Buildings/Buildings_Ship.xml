@@ -31,7 +31,7 @@
 			<MaxHitPoints>1000</MaxHitPoints>
 			<Flammability>0</Flammability>
 		</statBases>
-		<description>The outer structural elements of a ship's hull. Does not include conduits for power or coolant.</description>
+		<description>An outer structural section of a ship's hull. Does not include conduits for power or coolant.</description>
 		<designationCategory>Ship</designationCategory>
 		<placingDraggableDimensions>1</placingDraggableDimensions>
 		<comps>
@@ -110,7 +110,7 @@
 			<MaxHitPoints>1000</MaxHitPoints>
 			<Flammability>0</Flammability>
 		</statBases>
-		<description>The outer structural elements of a ship's hull. Does not include conduits for power or coolant.</description>
+		<description>An outer structural section of a ship's hull. Does not include conduits for power or coolant.</description>
 		<designationCategory>Ship</designationCategory>
 		<placingDraggableDimensions>1</placingDraggableDimensions>
 		<comps>

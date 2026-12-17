@@ -67,7 +67,7 @@
 	<ThingDef ParentName="RB_WallBase">
 		<defName>RB_RusticWall</defName>
 		<label>rustic wall</label>
-		<description>A simplistic, weak and impassable wall. Capable of holding up a roof.</description>
+		<description>A simple, weak, and impassable wall. Capable of holding up a roof.</description>
 		<graphicData>
 			<texPath>Things/Building/RB_Linked/RusticWall</texPath>
 			<graphicClass>Graphic_Appearances</graphicClass>
@@ -672,7 +672,7 @@
 			</li>
 		</modExtensions>
 	</ThingDef>
-	<!-- ================================ Barriers Wall ====================== -->
+	<!-- ================================ Barrier Wall ====================== -->
 	<ThingDef ParentName="RB_WallBase">
 		<defName>RB_BarriersWall</defName>
 		<label>barrier wall</label>

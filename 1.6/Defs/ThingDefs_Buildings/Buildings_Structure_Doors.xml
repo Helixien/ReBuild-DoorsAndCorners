@@ -228,7 +228,7 @@
 			<li>PlaceWorker_MultiCellDoor</li>
 		</placeWorkers>
 	</ThingDef>
-	<!-- ================================ Triple wide Ornate Door ====================== -->
+	<!-- ================================ Triple-Wide Ornate Door ====================== -->
 	<ThingDef ParentName="DoorBase">
 		<defName>RB_LargeOrnateDoor</defName>
 		<label>large ornate door</label>
