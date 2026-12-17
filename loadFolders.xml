@@ -3,6 +3,7 @@
 		<li>/</li>
 		<li>1.5</li>
 		<!-- ================ DLCs ================ -->
+		<li IfModActive="Ludeon.RimWorld.Royalty">LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.5/LoadFolders/Anomaly</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.5/LoadFolders/Ideology</li>
 		<!-- ================ Mod Support (New Content) ================ -->
@@ -43,6 +44,7 @@
 		<li>/</li>
 		<li>1.6</li>
 		<!-- ================ DLCs ================ -->
+		<li IfModActive="Ludeon.RimWorld.Royalty">LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.6/LoadFolders/Anomaly</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/LoadFolders/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Odyssey</li>
@@ -71,6 +73,7 @@
 		<li>/</li>
 		<li>1.6</li>
 		<!-- ================ DLCs ================ -->
+		<li IfModActive="Ludeon.RimWorld.Royalty">LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.6/LoadFolders/Anomaly</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/LoadFolders/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Odyssey</li>

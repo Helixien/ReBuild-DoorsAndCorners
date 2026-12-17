@@ -851,6 +851,9 @@
 			<li>Stony</li>
 		</stuffCategories>
 		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+		<statBases>
+			<MeditationFocusStrength MayRequire="Ludeon.RimWorld.Royalty">0</MeditationFocusStrength>
+		</statBases>
 		<comps Inherit="False">
 			<li Class="CompProperties_Refuelable">
 				<fuelConsumptionRate>10.0</fuelConsumptionRate>
@@ -869,7 +872,7 @@
 				<colorOptions>
 					<li>
 						<glowRadius>12</glowRadius>
-						<glowColor>255,140,43,0)</glowColor>
+						<glowColor>(255,140,43,0)</glowColor>
 					</li>
 				</colorOptions>
 			</li>
@@ -881,19 +884,21 @@
 			<li>
 				<compClass>CompGatherSpot</compClass>
 			</li>
-			<li Class="CompProperties_MeditationFocus">
+			<li Class="CompProperties_MeditationFocus" MayRequire="Ludeon.RimWorld.Royalty">
 				<statDef>MeditationFocusStrength</statDef>
 				<focusTypes>
 					<li>Flame</li>
 				</focusTypes>
 				<offsets>
-					<li Class="FocusStrengthOffset_Lit">
+					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_FireplaceLit">
 						<offset>0.1</offset>
 					</li>
-					<li Class="FocusStrengthOffset_BuildingDefsLit">
+					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_NearbyFlames">
 						<defs>
 							<li>Campfire</li>
 							<li>TorchLamp</li>
+							<li>TorchWallLamp</li>
+							<li MayRequire="Ludeon.RimWorld.Biotech">SanguphageMeetingTorch</li>
 							<li MayRequire="Ludeon.RimWorld.Royalty">Brazier</li>
 							<li MayRequire="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Ideology">DarklightBrazier</li>
 							<li MayRequire="Ludeon.RimWorld.Ideology">Darktorch</li>
@@ -955,7 +960,7 @@
 		<placeWorkers>
 			<li>ReBuildDoorsAndCorners.PlaceWorker_Fireplace</li>
 			<li>VanillaFurnitureExpanded.PlaceWorker_OnWall</li>
-			<li>PlaceWorker_GlowRadius</li>
+			<li>ReBuildDoorsAndCorners.PlaceWorker_FireplaceGlowRadius</li>
 		</placeWorkers>
 	</ThingDef>
 	<!-- ================================ Fireplace - Normal ====================== -->
@@ -992,7 +997,7 @@
 			<canPlaceOverWall>false</canPlaceOverWall>
 		</building>
 		<placeWorkers>
-			<li>PlaceWorker_GlowRadius</li>
+			<li>ReBuildDoorsAndCorners.PlaceWorker_FireplaceGlowRadius</li>
 			<li>PlaceWorker_Heater</li>
 		</placeWorkers>
 	</ThingDef>

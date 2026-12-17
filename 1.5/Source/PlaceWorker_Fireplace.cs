@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using VanillaFurnitureExpanded;
 using Verse;
 
 namespace ReBuildDoorsAndCorners
@@ -41,6 +42,35 @@ namespace ReBuildDoorsAndCorners
                 return null;
             }
             return room;
+        }
+    }
+
+    public class PlaceWorker_FireplaceGlowRadius : PlaceWorker
+    {
+        // Match RimWorld's PlaceWorker_GlowRadius preview for the framework's extended glower.
+        private static readonly Color RingColor = new Color(0.8f, 0.8f, 0.4f);
+        private const float RadiusOffset = -2.1f;
+
+        public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
+        {
+            if (thing != null)
+            {
+                return;
+            }
+
+            var glower = def.GetCompProperties<CompProperties_GlowerExtended>();
+            var option = glower?.colorOptions?.FirstOrDefault();
+            if (option == null)
+            {
+                return;
+            }
+
+            IntVec3 origin = glower.spawnGlowerInFacedCell ? center + rot.FacingCell : center;
+            float radius = option.glowRadius + RadiusOffset;
+            if (radius > 0f && origin.InBounds(Find.CurrentMap))
+            {
+                GenDraw.DrawRadiusRing(origin, radius, RingColor);
+            }
         }
     }
 

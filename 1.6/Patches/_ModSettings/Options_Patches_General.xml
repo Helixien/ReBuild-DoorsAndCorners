@@ -22,6 +22,14 @@
 					<texPath>Things/Building/Furniture/RB_WallLamp/WallLamp</texPath>
 				</value>
 			</li>
+			<!-- Keep Variations' Standard Wall Lamp in sync with the seamless lamp setting. -->
+			<li Class="PatchOperationReplace" MayRequire="VanillaExpanded.VTEXVariations">
+				<xpath>Defs/ThingDef[defName="WallLamp"]/comps/li[@Class="VEF.Buildings.CompProperties_RandomBuildingGraphic"]/randomGraphics/li[.="Things/Building/Furniture/WallLamp/WallLamp"]</xpath>
+				<value>
+					<li>Things/Building/Furniture/RB_WallLamp/WallLamp</li>
+				</value>
+				<success>Always</success>
+			</li>
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/ThingDef[defName="WallLamp"]/uiIconPath</xpath>
 				<value>

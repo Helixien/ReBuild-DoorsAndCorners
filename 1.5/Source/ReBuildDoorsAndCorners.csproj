@@ -78,6 +78,7 @@
     <Compile Include="CompFireplace.cs" />
     <Compile Include="CompGlassWall.cs" />
     <Compile Include="CompProperties_FireplaceOverlay.cs" />
+    <Compile Include="FocusStrengthOffset_Fireplace.cs" />
     <Compile Include="GenConstruct_CanPlaceBlueprintAt_Patch.cs" />
     <Compile Include="GenPlace_PlaceSpotQualityAt_Patch.cs" />
     <Compile Include="GlowGrid_GroundGlowAt_Patch.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="ThingDef_CoexistsWithFloors_Patch.cs" />
     <Compile Include="ThingExtension.cs" />
     <Compile Include="Thing_TakeDamage_Patch.cs" />
+    <Compile Include="VariationsCompatibility.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
