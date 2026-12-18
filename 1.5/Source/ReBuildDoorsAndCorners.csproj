@@ -78,6 +78,8 @@
     <Compile Include="CompFireplace.cs" />
     <Compile Include="CompGlassWall.cs" />
     <Compile Include="CompProperties_FireplaceOverlay.cs" />
+    <Compile Include="CompWallFireplaceFocus.cs" />
+    <Compile Include="DaylightBlocker_Patches.cs" />
     <Compile Include="FocusStrengthOffset_Fireplace.cs" />
     <Compile Include="GenConstruct_CanPlaceBlueprintAt_Patch.cs" />
     <Compile Include="GenPlace_PlaceSpotQualityAt_Patch.cs" />

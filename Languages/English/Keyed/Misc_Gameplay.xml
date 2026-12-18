@@ -2,6 +2,8 @@
 <LanguageData>
 
 	<RE.MustPlaceHeaterWithFreeSpaces>Cannot build here. The front of the fireplace must remain accessible.</RE.MustPlaceHeaterWithFreeSpaces>
+	<RE.FireplaceRequiresTwoWalls>The fireplace must be mounted on two adjacent walls.</RE.FireplaceRequiresTwoWalls>
+	<RE.FireplaceAlreadyOnWall>Another fireplace already occupies this wall.</RE.FireplaceAlreadyOnWall>
 	<RE.SetTerrainEdgesLabel>Set terrain edges</RE.SetTerrainEdgesLabel>
 	<RE.SetTerrainEdgesDesc>Terrain rendered in this area will have custom edges.</RE.SetTerrainEdgesDesc>
 	<RE.ResetTerrainEdgesLabel>Reset terrain edges</RE.ResetTerrainEdgesLabel>

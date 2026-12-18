@@ -72,13 +72,11 @@ namespace ReBuildDoorsAndCorners
 
             if (room != null)
             {
-                // Heat only the room we measured, even when the wall borders another room.
                 float remaining = (Props.heatPushMaxTemperature - room.Temperature) * room.CellCount;
                 room.PushHeat(System.Math.Min(energy, remaining));
                 return;
             }
 
-            // The freestanding fireplace retains its original cell-based heating.
             GenTemperature.PushHeat(parent.PositionHeld + parent.Rotation.FacingCell, parent.MapHeld, energy);
         }
 

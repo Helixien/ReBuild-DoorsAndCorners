@@ -122,7 +122,6 @@
 					<texPath>Things/Building/RB_Door/Autodoor_Mover</texPath>
 				</value>
 			</li>
-			<!-- Variations stores the standard autodoor separately. ClutterDoors may have replaced it. -->
 			<li Class="PatchOperationReplace" MayRequire="VanillaExpanded.VTEXVariations">
 				<xpath>Defs/ThingDef[defName="Autodoor"]/comps/li[@Class="VanillaFurnitureExpanded.CompProperties_RandomBuildingGraphic"]/randomGraphics/li[.="Things/Building/Door/Autodoor_Mover"]</xpath>
 				<value>

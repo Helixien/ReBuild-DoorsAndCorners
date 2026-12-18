@@ -1,8 +1,8 @@
 ﻿using RimWorld;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
-using static Verse.TerrainDef;
 
 namespace ReBuildDoorsAndCorners
 {
@@ -28,20 +28,77 @@ namespace ReBuildDoorsAndCorners
                     map.mapDrawer.MapMeshDirty(cell, MapMeshFlagDefOf.Roofs);
                     map.glowGrid.DirtyCache(cell);
                 }
+                cellsToRegenerate.Clear();
             }
+        }
+
+        internal void NotifyBlockerChanged(Building building)
+        {
+            if (!building.def.blockLight || glassWalls.Count == 0)
+                return;
+
+            var area = building.OccupiedRect();
+            foreach (var wall in glassWalls)
+            {
+                if (wall.Props.naturalLightRadius is float radius && area.ClosestDistSquaredTo(wall.parent.Position) <= radius * radius)
+                {
+                    BuildCellsCache();
+                    return;
+                }
+            }
+        }
+
+        private bool BlocksDaylight(IntVec3 cell)
+        {
+            var building = map.edificeGrid[cell];
+            return building != null && building.def.blockLight && !(building is Building_Door door && door.Open);
+        }
+
+        private bool HasDaylightPath(IntVec3 cell, IntVec3 target)
+        {
+            int dx = target.x - cell.x;
+            int dz = target.z - cell.z;
+            var stepX = new IntVec3(Math.Sign(dx), 0, 0);
+            var stepZ = new IntVec3(0, 0, Math.Sign(dz));
+            int nextX = dx == 0 ? int.MaxValue : 0;
+            int nextZ = dz == 0 ? int.MaxValue : 0;
+
+            while (cell != target)
+            {
+                bool moveX = nextX <= nextZ;
+                bool moveZ = nextZ <= nextX;
+                if (moveX && moveZ && BlocksDaylight(cell + stepX) && BlocksDaylight(cell + stepZ))
+                    return false;
+
+                if (moveX)
+                {
+                    cell += stepX;
+                    nextX += Math.Abs(dz);
+                }
+                if (moveZ)
+                {
+                    cell += stepZ;
+                    nextZ += Math.Abs(dx);
+                }
+                if (BlocksDaylight(cell))
+                    return false;
+            }
+            return true;
         }
 
         public void BuildCellsCache()
         {
-            var oldCells = cellsNearbyGlassWalls.ToHashSet();
+            var oldCells = cellsNearbyGlassWalls;
             cellsNearbyGlassWalls = new HashSet<IntVec3>();
             foreach (var wall in glassWalls)
             {
-                if (wall.Props.naturalLightRadius.HasValue && wall.parent.OccupiedRect().ExpandedBy(1).EdgeCells.Any(x => x.Roofed(map) is false))
+                var source = wall.parent.Position;
+                if (wall.Props.naturalLightRadius is float radius && wall.parent.OccupiedRect().ExpandedBy(1).EdgeCells
+                    .Any(x => x.InBounds(map) && !x.Roofed(map) && HasDaylightPath(source, x)))
                 {
-                    foreach (var cell in GenRadial.RadialCellsAround(wall.parent.Position, wall.Props.naturalLightRadius.Value, true))
+                    foreach (var cell in GenRadial.RadialCellsAround(source, radius, true))
                     {
-                        if (cell.InBounds(map) && cell.Roofed(map))
+                        if (cell.InBounds(map) && cell.Roofed(map) && HasDaylightPath(source, cell))
                         {
                             cellsNearbyGlassWalls.Add(cell);
                         }
@@ -49,11 +106,10 @@ namespace ReBuildDoorsAndCorners
                 }
             }
 
-            if (cellsNearbyGlassWalls.SetEquals(oldCells) is false)
+            oldCells.SymmetricExceptWith(cellsNearbyGlassWalls);
+            if (oldCells.Count > 0)
             {
-                cellsToRegenerate = new HashSet<IntVec3>();
-                cellsToRegenerate.AddRange(cellsNearbyGlassWalls);
-                cellsToRegenerate.AddRange(oldCells);
+                cellsToRegenerate.UnionWith(oldCells);
                 regenerate = true;
             }
         }

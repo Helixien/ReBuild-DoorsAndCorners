@@ -17,7 +17,11 @@ namespace ReBuildDoorsAndCorners
                 return false;
             }
 
-            // VEF puts the light on a separate thing. Use the same fire state as the burning graphic.
+            if (flame is WallFireplaceFocus focus)
+            {
+                return IsLit(focus.Fireplace);
+            }
+
             return flame.TryGetComp<CompFireplace>() != null
                 ? flame.TryGetComp<CompRefuelable>()?.HasFuel == true
                 : flame.TryGetComp<CompGlower>()?.Glows == true;
@@ -26,7 +30,6 @@ namespace ReBuildDoorsAndCorners
 
     public class FocusStrengthOffset_NearbyFlames : FocusStrengthOffset_BuildingDefs
     {
-        // The wall itself has no room. Measure range and room membership at the flame on either end.
         private static IntVec3 FlameCell(Thing flame)
         {
             return flame.def == RB_DefOf.RB_OverwallFireplace
@@ -36,7 +39,6 @@ namespace ReBuildDoorsAndCorners
 
         public override bool CanApply(Thing parent, Pawn user)
         {
-            // GetOffset counts eligible flames. Avoid a second search for every focus calculation.
             return FocusStrengthOffset_FireplaceLit.IsLit(parent);
         }
 
@@ -67,8 +69,8 @@ namespace ReBuildDoorsAndCorners
                 return 0f;
             }
 
+            Thing source = parent is WallFireplaceFocus focus ? focus.Fireplace : parent;
             float bonus = 0f;
-            // Each building appears once in the def list, even when it occupies multiple tiles.
             foreach (var entry in defs)
             {
                 if (entry?.building == null)
@@ -78,7 +80,7 @@ namespace ReBuildDoorsAndCorners
 
                 foreach (var other in map.listerThings.ThingsOfDef(entry.building))
                 {
-                    if (other == parent)
+                    if (other == source)
                     {
                         continue;
                     }

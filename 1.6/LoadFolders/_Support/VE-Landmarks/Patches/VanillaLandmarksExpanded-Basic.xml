@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TerrainDef[@Name="VEE_AnimaWaterShallowBase" or @Name="VEE_AnimaWaterChestDeepBase"]/affordances[not(li="RB_AnyWater")]</xpath>
+		<value>
+			<li>RB_AnyWater</li>
+		</value>
+		<success>Always</success>
+	</Operation>
+</Patch>

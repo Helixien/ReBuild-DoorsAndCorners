@@ -3,7 +3,6 @@
 		<li>/</li>
 		<li>1.5</li>
 		<!-- ================ DLCs ================ -->
-		<li IfModActive="Ludeon.RimWorld.Royalty">LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.5/LoadFolders/Anomaly</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.5/LoadFolders/Ideology</li>
 		<!-- ================ Mod Support (New Content) ================ -->
@@ -44,7 +43,6 @@
 		<li>/</li>
 		<li>1.6</li>
 		<!-- ================ DLCs ================ -->
-		<li IfModActive="Ludeon.RimWorld.Royalty">LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.6/LoadFolders/Anomaly</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/LoadFolders/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Odyssey</li>
@@ -59,6 +57,7 @@
 		<li IfModActive="VanillaExpanded.VFEArt">1.6/LoadFolders/_Support/VFUE-Art</li>
 		<li IfModActive="VanillaExpanded.VTEXVariations">1.6/LoadFolders/_Support/VTEX-Variations</li>
 		<li IfModActive="VanillaExpanded.VGeneticsE">1.6/LoadFolders/_Support/VE-Genetics</li>
+		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/_Support/VE-Landmarks</li>
 		<!-- ================ Mod Support ================ -->
 		<li IfModActive="RimEffect.Core,RimEffectReborn.Core">1.6/LoadFolders/_Support/RimEffect-Core</li>
 		<li IfModActive="Neronix17.Outland.Core">1.6/LoadFolders/_Support/Outland-Core</li>
@@ -73,7 +72,6 @@
 		<li>/</li>
 		<li>1.6</li>
 		<!-- ================ DLCs ================ -->
-		<li IfModActive="Ludeon.RimWorld.Royalty">LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.6/LoadFolders/Anomaly</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/LoadFolders/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Odyssey</li>
@@ -88,6 +86,7 @@
 		<li IfModActive="VanillaExpanded.VFEArt">1.6/LoadFolders/_Support/VFUE-Art</li>
 		<li IfModActive="VanillaExpanded.VTEXVariations">1.6/LoadFolders/_Support/VTEX-Variations</li>
 		<li IfModActive="VanillaExpanded.VGeneticsE">1.6/LoadFolders/_Support/VE-Genetics</li>
+		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/_Support/VE-Landmarks</li>
 		<!-- ================ Mod Support ================ -->
 		<li IfModActive="RimEffect.Core,RimEffectReborn.Core">1.6/LoadFolders/_Support/RimEffect-Core</li>
 		<li IfModActive="Neronix17.Outland.Core">1.6/LoadFolders/_Support/Outland-Core</li>

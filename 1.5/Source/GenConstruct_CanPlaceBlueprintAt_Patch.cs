@@ -8,7 +8,6 @@ namespace ReBuildDoorsAndCorners
     [HarmonyPatch]
     internal static class GenConstruct_CanPlaceBlueprintAt_Patch
     {
-        // Patch the shared validation method, including on versions that use the older entry point.
         private static MethodBase TargetMethod()
         {
             return AccessTools.Method(typeof(GenConstruct), "CanPlaceBlueprintAt_NewTemp")
@@ -34,7 +33,6 @@ namespace ReBuildDoorsAndCorners
 
         private static bool IsFireplaceOpening(IntVec3 cell, Map map, Thing thingToIgnore)
         {
-            // The grid registers the fireplace, blueprint or frame on both supporting tiles.
             foreach (var direction in GenAdj.CardinalDirections)
             {
                 var support = cell - direction;

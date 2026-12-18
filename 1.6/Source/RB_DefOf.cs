@@ -8,6 +8,7 @@ namespace ReBuildDoorsAndCorners
     {
         [MayRequireAnomaly] public static ThingDef RB_LargeSecurityDoor;
         public static ThingDef RB_OverwallArmor, RB_OverwallFireplace;
+        [MayRequire("Ludeon.RimWorld.Royalty")] public static ThingDef RB_OverwallFireplaceFocus;
         public static ThingDef RB_FloorLamp;
         [MayRequire("VanillaExpanded.Temperature")] public static ThingDef RB_ACUnitFloor;
     }

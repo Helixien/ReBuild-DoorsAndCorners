@@ -851,9 +851,6 @@
 			<li>Stony</li>
 		</stuffCategories>
 		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
-		<statBases>
-			<MeditationFocusStrength MayRequire="Ludeon.RimWorld.Royalty">0</MeditationFocusStrength>
-		</statBases>
 		<comps Inherit="False">
 			<li Class="CompProperties_Refuelable">
 				<fuelConsumptionRate>10.0</fuelConsumptionRate>
@@ -883,34 +880,6 @@
 			</li>
 			<li>
 				<compClass>CompGatherSpot</compClass>
-			</li>
-			<li Class="CompProperties_MeditationFocus" MayRequire="Ludeon.RimWorld.Royalty">
-				<statDef>MeditationFocusStrength</statDef>
-				<focusTypes>
-					<li>Flame</li>
-				</focusTypes>
-				<offsets>
-					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_FireplaceLit">
-						<offset>0.1</offset>
-					</li>
-					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_NearbyFlames">
-						<defs>
-							<li>Campfire</li>
-							<li>TorchLamp</li>
-							<li>TorchWallLamp</li>
-							<li MayRequire="Ludeon.RimWorld.Biotech">SanguphageMeetingTorch</li>
-							<li MayRequire="Ludeon.RimWorld.Royalty">Brazier</li>
-							<li MayRequire="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Ideology">DarklightBrazier</li>
-							<li MayRequire="Ludeon.RimWorld.Ideology">Darktorch</li>
-							<li MayRequire="Ludeon.RimWorld.Ideology">DarktorchFungus</li>
-						</defs>
-						<offsetPerBuilding>0.02</offsetPerBuilding>
-						<radius>7.9</radius>
-						<maxBuildings>4</maxBuildings>
-						<explanationKey>MeditationFocusPerFlame</explanationKey>
-						<explanationKeyAbstract>MeditationFocusPerFlameAbstract</explanationKeyAbstract>
-					</li>
-				</offsets>
 			</li>
 			<li Class="ReBuildDoorsAndCorners.CompProperties_FireplaceOverlay">
 				<graphicData>
@@ -956,6 +925,9 @@
 		</building>
 		<comps>
 			<li Class="VanillaFurnitureExpanded.CompProperties_MountableOnWall"/>
+			<li MayRequire="Ludeon.RimWorld.Royalty">
+				<compClass>ReBuildDoorsAndCorners.CompWallFireplaceFocus</compClass>
+			</li>
 		</comps>
 		<placeWorkers>
 			<li>ReBuildDoorsAndCorners.PlaceWorker_Fireplace</li>
@@ -982,6 +954,7 @@
 			<WorkToBuild>800</WorkToBuild>
 			<Flammability>0</Flammability>
 			<Beauty>8</Beauty>
+			<MeditationFocusStrength MayRequire="Ludeon.RimWorld.Royalty">0</MeditationFocusStrength>
 		</statBases>
 		<fillPercent>0.75</fillPercent>
 		<pathCost>90</pathCost>
@@ -1000,6 +973,83 @@
 			<li>ReBuildDoorsAndCorners.PlaceWorker_FireplaceGlowRadius</li>
 			<li>PlaceWorker_Heater</li>
 		</placeWorkers>
+		<comps>
+			<li Class="CompProperties_MeditationFocus" MayRequire="Ludeon.RimWorld.Royalty">
+				<statDef>MeditationFocusStrength</statDef>
+				<focusTypes>
+					<li>Flame</li>
+				</focusTypes>
+				<offsets>
+					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_FireplaceLit">
+						<offset>0.1</offset>
+					</li>
+					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_NearbyFlames">
+						<defs>
+							<li>Campfire</li>
+							<li>TorchLamp</li>
+							<li>TorchWallLamp</li>
+							<li MayRequire="Ludeon.RimWorld.Biotech">SanguphageMeetingTorch</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">Brazier</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Ideology">DarklightBrazier</li>
+							<li MayRequire="Ludeon.RimWorld.Ideology">Darktorch</li>
+							<li MayRequire="Ludeon.RimWorld.Ideology">DarktorchFungus</li>
+							<li>RB_Fireplace</li>
+							<li>RB_OverwallFireplace</li>
+						</defs>
+						<offsetPerBuilding>0.02</offsetPerBuilding>
+						<radius>7.9</radius>
+						<maxBuildings>4</maxBuildings>
+						<explanationKey>MeditationFocusPerFlame</explanationKey>
+						<explanationKeyAbstract>MeditationFocusPerFlameAbstract</explanationKeyAbstract>
+					</li>
+				</offsets>
+			</li>
+		</comps>
+	</ThingDef>
+	<ThingDef ParentName="EtherealThingBase" MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>RB_OverwallFireplaceFocus</defName>
+		<label>wall-mounted fireplace</label>
+		<description>The flame at the opening of a wall-mounted fireplace.</description>
+		<thingClass>ReBuildDoorsAndCorners.WallFireplaceFocus</thingClass>
+		<uiIconPath>Things/Building/Misc/OverwallFireplace/OverwallFireplace_MenuIcon</uiIconPath>
+		<size>(2,1)</size>
+		<showInSearch>false</showInSearch>
+		<isSaveable>false</isSaveable>
+		<statBases>
+			<MeditationFocusStrength>0</MeditationFocusStrength>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_MeditationFocus">
+				<statDef>MeditationFocusStrength</statDef>
+				<focusTypes>
+					<li>Flame</li>
+				</focusTypes>
+				<offsets>
+					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_FireplaceLit">
+						<offset>0.1</offset>
+					</li>
+					<li Class="ReBuildDoorsAndCorners.FocusStrengthOffset_NearbyFlames">
+						<defs>
+							<li>Campfire</li>
+							<li>TorchLamp</li>
+							<li>TorchWallLamp</li>
+							<li MayRequire="Ludeon.RimWorld.Biotech">SanguphageMeetingTorch</li>
+							<li>Brazier</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Ideology">DarklightBrazier</li>
+							<li MayRequire="Ludeon.RimWorld.Ideology">Darktorch</li>
+							<li MayRequire="Ludeon.RimWorld.Ideology">DarktorchFungus</li>
+							<li>RB_Fireplace</li>
+							<li>RB_OverwallFireplace</li>
+						</defs>
+						<offsetPerBuilding>0.02</offsetPerBuilding>
+						<radius>7.9</radius>
+						<maxBuildings>4</maxBuildings>
+						<explanationKey>MeditationFocusPerFlame</explanationKey>
+						<explanationKeyAbstract>MeditationFocusPerFlameAbstract</explanationKeyAbstract>
+					</li>
+				</offsets>
+			</li>
+		</comps>
 	</ThingDef>
 	<!-- ================================ Wall Armor ====================== -->
 	<ThingDef ParentName="BuildingBase">

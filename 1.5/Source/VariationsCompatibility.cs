@@ -18,7 +18,6 @@ namespace ReBuildDoorsAndCorners
             return thing.def == ThingDefOf.Door && thing.def.graphicData.graphicClass == typeof(Graphic_AppearancesMulti);
         }
 
-        // Match paths, not list positions. ClutterDoors supplies its own Standard entries.
         private static bool IsStandard(string defName, string path)
         {
             switch (defName)
@@ -35,8 +34,6 @@ namespace ReBuildDoorsAndCorners
             }
         }
 
-        // VEF restores a saved path before consulting the list. Follow the active settings and
-        // move the selection between VEF's two save fields when Perspective Doors changes.
         [HarmonyPrefix]
         [HarmonyPatch(typeof(CompRandomBuildingGraphic), nameof(CompRandomBuildingGraphic.PostSpawnSetup))]
         private static void RestoreChoice(CompRandomBuildingGraphic __instance, bool respawningAfterLoad)
@@ -61,7 +58,6 @@ namespace ReBuildDoorsAndCorners
                 path = (single ? __instance.newGraphicPath : __instance.newGraphicSinglePath) ?? "";
             }
 
-            // Before material-aware doors supported Variations, existing doors had no saved choice.
             if (IsStandard(name, path) || (respawningAfterLoad && path.Length == 0 && IsMaterialDoor(__instance.parent)))
             {
                 path = __instance.Props.randomGraphics.Find(p => IsStandard(name, p)) ?? path;
@@ -71,7 +67,6 @@ namespace ReBuildDoorsAndCorners
             __instance.newGraphicPath = single ? "" : path;
         }
 
-        // The framework only assigns graphics for Graphic_Single and Graphic_Multi.
         [HarmonyPrefix]
         [HarmonyPatch(typeof(CompRandomBuildingGraphic), nameof(CompRandomBuildingGraphic.ChangeGraphic))]
         private static bool ChooseDoor(CompRandomBuildingGraphic __instance, bool random, int index, bool forceRandom)
@@ -109,7 +104,6 @@ namespace ReBuildDoorsAndCorners
             var door = comp.parent;
             var data = door.def.graphicData;
             string path = comp.newGraphicPath;
-            // An empty cache lets ReBuild resolve the door material for Standard or a removed design.
             bool useDefault = IsStandard("Door", path) || !comp.Props.randomGraphics.Contains(path);
             comp.newGraphic = useDefault ? null : (Graphic_Multi)GraphicDatabase.Get<Graphic_Multi>(
                 path, data.Graphic.Shader, data.drawSize, door.DrawColor, door.DrawColorTwo, data);
@@ -139,8 +133,6 @@ namespace ReBuildDoorsAndCorners
                 return;
             }
 
-            // VEF adds no direction suffix for custom classes. Show the real material, even
-            // when ClutterDoors supplies only directional textures. Never change the saved path.
             int standard = ___buildingGraphics.FindIndex(p => IsStandard("Door", p));
             if (standard >= 0 && thing.def.graphicData.Graphic is Graphic_AppearancesMulti graphic)
             {

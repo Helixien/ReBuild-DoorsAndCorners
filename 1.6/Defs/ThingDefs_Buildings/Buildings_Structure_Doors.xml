@@ -48,17 +48,6 @@
 			</li>
 			<li Class="CompProperties_Breakdownable"/>
 			<li Class="CompProperties_Styleable"/>
-			<li Class="ReBuildDoorsAndCorners.CompProperties_AdditionalGraphic">
-				<graphicData>
-					<texPath>Things/Building/RB_Door/GlassAutodoor_VanillaMenuIcon</texPath>
-					<graphicClass>Graphic_Multi</graphicClass>
-					<drawSize>(3, 3)</drawSize>
-					<drawOffset>(0, -0.1, 0)</drawOffset>
-				</graphicData>
-				<toggleLabel>Toggle graphic</toggleLabel>
-				<toggleDesc>Show or hide the additional door graphic.</toggleDesc>
-				<toggleIcon>Things/Building/RB_Door/GlassAutodoor_VanillaMenuIcon</toggleIcon>
-			</li>
 		</comps>
 		<modExtensions>
 			<li Class="ReBuildDoorsAndCorners.ThingExtension">
